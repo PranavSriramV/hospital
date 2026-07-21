@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/add/admin").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/author/add").hasAuthority("ADMIN")
 
-                        // Book Read APIs - only for author
+                        // Book Read APIs - only an AUTHOR can manage their own books
                         .requestMatchers(HttpMethod.GET, "/api/book/get-all").hasAnyAuthority("AUTHOR")
                         .requestMatchers(HttpMethod.GET, "/api/book/get-one/{isbn}").hasAnyAuthority("AUTHOR")
 
