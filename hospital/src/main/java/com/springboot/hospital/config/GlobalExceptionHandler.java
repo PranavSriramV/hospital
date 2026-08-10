@@ -3,6 +3,7 @@ package com.springboot.hospital.config;
 import com.springboot.hospital.dto.response.ErrorMessageDto;
 import com.springboot.hospital.exception.InvalidCredentialsException;
 import com.springboot.hospital.exception.ResourceNotFoundException;
+import org.apache.tomcat.util.http.fileupload.FileUploadException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,6 +62,25 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ErrorMessageDto> handleRuntimeException(
             RuntimeException e
+    ){
+        return ResponseEntity
+                .badRequest()
+                .body(new ErrorMessageDto(e.getMessage()));
+    }
+    //FileUploadException
+    @ExceptionHandler(FileUploadException.class)
+    public ResponseEntity<ErrorMessageDto> handleFileUploadException(
+            FileUploadException e
+    ){
+        return ResponseEntity
+                .badRequest()
+                .body(new ErrorMessageDto(e.getMessage()));
+    }
+
+    // IOException
+    @ExceptionHandler(IOException.class)
+    public ResponseEntity<ErrorMessageDto> handleIOException(
+            IOException e
     ){
         return ResponseEntity
                 .badRequest()

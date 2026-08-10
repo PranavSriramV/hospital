@@ -32,5 +32,5 @@ public class Payment {
     private Instant paymentDate;
 
     @Enumerated(EnumType.STRING)
-    private PaymentStatus paymentStatus = PaymentStatus.PENDING;
+    private PaymentStatus paymentStatus = PaymentStatus.SUCCESS;
 }

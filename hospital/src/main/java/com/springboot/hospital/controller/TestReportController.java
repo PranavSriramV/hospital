@@ -12,6 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/test-report")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class TestReportController {
 
     private final TestReportService testReportService;

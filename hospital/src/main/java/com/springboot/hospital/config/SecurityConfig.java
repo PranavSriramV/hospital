@@ -41,11 +41,19 @@ public class SecurityConfig {
 
                         // Department API
                         .requestMatchers(HttpMethod.GET, "/api/patient/get-all").permitAll()
+                        .requestMatchers(HttpMethod.GET, "api/prescription/by-consultation/{consultationId}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/test-report/by-consultation/{consultationId}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/consultation/by-appointment/{appointmentId}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/payment/by-appointment/{appointmentId}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/department/get-all").permitAll()
+
                         .requestMatchers(HttpMethod.POST, "/api/department/add").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/api/department/delete/{id}").permitAll()
 
                         // Doctor listing is open, doctor management is admin only
+                        .requestMatchers("/api/doctor/image/upload/{doctorId}").hasAnyAuthority("SELLER", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/doctor/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/consultation/add/{appointmentId}").permitAll()
                         .requestMatchers("/api/doctor/de-activate").hasAnyAuthority("DOCTOR", "ADMIN")
 
                         // Appointment booking is for logged-in patients

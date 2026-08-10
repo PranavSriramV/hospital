@@ -3,6 +3,7 @@ package com.springboot.hospital.service;
 import com.springboot.hospital.dto.request.DoctorReqDto;
 import com.springboot.hospital.dto.response.DoctorRespDto;
 import com.springboot.hospital.dto.response.DoctorStatDto;
+import com.springboot.hospital.dto.response.UploadDto;
 import com.springboot.hospital.enums.Role;
 import com.springboot.hospital.exception.ResourceNotFoundException;
 import com.springboot.hospital.mapper.DoctorMapper;
@@ -14,6 +15,7 @@ import com.springboot.hospital.repository.AppointmentRepository;
 import com.springboot.hospital.repository.DepartmentRepository;
 import com.springboot.hospital.repository.DoctorRepository;
 import com.springboot.hospital.repository.UserRepository;
+import com.springboot.hospital.utility.UploadUtility;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -21,8 +23,15 @@ import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -32,7 +41,9 @@ public class DoctorService {
     private final UserRepository userRepository;
     private final AppointmentRepository appointmentRepository;
     private final PasswordEncoder passwordEncoder;
+    private final UploadUtility uploadUtility;
 
+    private static final String uploadPath = "C:\\Users\\PRANAV SRIRAM\\hospital-react-app\\public\\Images1";
     @Transactional
     public void insert(long departmentId, DoctorReqDto doctorReqDto) {
         // Step 1: Fetch Department from given departmentId
@@ -102,5 +113,30 @@ public class DoctorService {
         doctor.setActive(false);
         doctor.getUser().setActivated(false);
         doctorRepository.save(doctor);
+    }
+    public UploadDto uploadImage(long productId, MultipartFile imageFile) throws IOException {
+        Doctor doctor = doctorRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+
+        uploadUtility.validateImage(imageFile);
+
+        // Resolve the file using Nio : Convert the upload directory into a Path.
+        Path uPathDir = Paths.get(uploadPath);
+        // Resolve the file into a path -- target
+        Path filePath = uPathDir.resolve(Objects.requireNonNull(imageFile.getOriginalFilename()));
+
+        // upload the file
+        Files.copy(imageFile.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+        doctor.setImageUrl(filePath.toString());
+
+        doctor = doctorRepository.save(doctor);
+
+        return new UploadDto(
+                doctor.getId(),
+                doctor.getImageUrl(),
+                imageFile.getOriginalFilename(),
+                "File upload success"
+        );
     }
 }

@@ -38,7 +38,8 @@ public class DoctorMapper {
                 doctor.getAvailableDays(),
                 doctor.getAvailableFrom(),
                 doctor.getAvailableTo(),
-                doctor.getDepartment().getDepartmentName()
+                doctor.getDepartment().getDepartmentName(),
+                doctor.getImageUrl()
         );
     }
 }

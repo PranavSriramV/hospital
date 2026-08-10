@@ -13,6 +13,7 @@ public record DoctorRespDto(
         String availableDays,
         LocalTime availableFrom,
         LocalTime availableTo,
-        String departmentName
+        String departmentName,
+        String imageUrl
 ) {
 }

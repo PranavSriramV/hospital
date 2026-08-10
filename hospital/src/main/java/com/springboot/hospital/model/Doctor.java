@@ -46,4 +46,6 @@ public class Doctor {
     @ManyToOne
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
+
+    private String imageUrl;
 }

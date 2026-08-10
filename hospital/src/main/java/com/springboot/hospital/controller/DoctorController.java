@@ -3,11 +3,14 @@ package com.springboot.hospital.controller;
 import com.springboot.hospital.dto.request.DoctorReqDto;
 import com.springboot.hospital.dto.response.DoctorRespDto;
 import com.springboot.hospital.dto.response.DoctorStatDto;
+import com.springboot.hospital.dto.response.UploadDto;
 import com.springboot.hospital.service.DoctorService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.security.Principal;
 import java.util.List;
 
@@ -64,5 +67,10 @@ public class DoctorController {
     public void deactivateDoctor(Principal principal) {
         String doctorUsername = principal.getName();
         doctorService.deactivateDoctor(doctorUsername);
+    }
+    @PostMapping("/image/upload/{doctorId}")
+    public UploadDto uploadImage(@PathVariable long doctorId,
+                                 @RequestParam("pImage") MultipartFile imageFile) throws IOException, InterruptedException {
+        return doctorService.uploadImage(doctorId, imageFile);
     }
 }
